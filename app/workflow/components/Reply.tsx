@@ -19,10 +19,10 @@ function Inl({ nodes }: { nodes: Inline[] }) {
   );
 }
 
-/** A chat reply as it looked in the app: headings, rules, lists, bold and code terms. Scrolls inside a fixed box. */
-export function Reply({ source }: { source: string }) {
+/** A chat reply as it looked in the app: headings, rules, lists, bold and code terms. */
+export function ReplyBody({ source }: { source: string }) {
   return (
-    <div className="reply" role="region" aria-label="Reply" tabIndex={0}>
+    <>
       {parseReply(source).map((b, i) => {
         switch (b.t) {
           case "h":
@@ -54,6 +54,6 @@ export function Reply({ source }: { source: string }) {
             );
         }
       })}
-    </div>
+    </>
   );
 }

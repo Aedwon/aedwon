@@ -17,6 +17,8 @@ export interface OrgNode {
   outside?: boolean;
   /** [column, row] on the wide layout, 1-based. */
   grid: [number, number];
+  /** When it draws in the opening sequence, 1 to 6. */
+  step: number;
 }
 
 export type EdgeEnds = "to" | "both";
@@ -27,7 +29,15 @@ export interface OrgEdge {
   kind: string;
   ends: EdgeEnds;
   optional?: boolean;
+  step: number;
+  /** "v" leaves from the bottom and arrives at the top. */
+  via?: "v";
 }
+
+/** Which boxes and lines are lit while a section is being read. "all" lights everything. */
+export type FollowSet = "all" | { nodes: string[]; edges: string[] };
+
+export const edgeKey = (from: string, to: string) => `${from}-${to}`;
 
 export interface PartGroupContent {
   label: string;
@@ -35,7 +45,7 @@ export interface PartGroupContent {
 }
 
 export interface SetupContent extends PartGroupContent {
-  picture: { nodes: OrgNode[]; edges: OrgEdge[]; /** Setup parts drawn as boxes with no connections. */ extras: string[] };
+  picture: { nodes: OrgNode[]; edges: OrgEdge[]; follow: Record<string, FollowSet> };
 }
 
 export interface TaskContent extends PartGroupContent {

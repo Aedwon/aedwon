@@ -83,6 +83,12 @@ interface Plan {
   toSide: Side;
 }
 
+/** True when every box has the same left edge, which is how the narrow layout stacks them. */
+export function isColumnLayout(rects: Record<string, Rect>): boolean {
+  const ids = Object.keys(rects);
+  return ids.length > 0 && ids.every((id) => Math.abs(rects[id].x - rects[ids[0]].x) < 2);
+}
+
 /**
  * Turns measured boxes and the edge list into SVG paths.
  * Wide layout: edges leave from the side that faces the other box.
@@ -103,6 +109,10 @@ export function routeEdges(rects: Record<string, Rect>, edges: OrgEdge[]): Route
     if (column) {
       fromSide = "left";
       toSide = "left";
+    } else if (edge.via === "v") {
+      const down = cy(a) < cy(b);
+      fromSide = down ? "bottom" : "top";
+      toSide = down ? "top" : "bottom";
     } else if (Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x) > 0) {
       const down = cy(a) < cy(b);
       fromSide = down ? "bottom" : "top";
@@ -116,21 +126,36 @@ export function routeEdges(rects: Record<string, Rect>, edges: OrgEdge[]): Route
   });
 
   // Spread anchors that share one side of one box, ordered by where the other end is.
-  const groups = new Map<string, { plan: Plan; end: "from" | "to"; other: number }[]>();
+  // An edge whose other end faces the box straight on keeps the middle, so straight lines stay straight.
+  const groups = new Map<string, { rect: Rect; side: Side; items: { plan: Plan; end: "from" | "to"; other: number }[] }>();
   for (const plan of plans) {
     const add = (id: string, side: Side, end: "from" | "to", otherId: string) => {
       const o = rects[otherId];
       const other = side === "left" || side === "right" ? cy(o) : cx(o);
       const key = `${id}:${side}`;
-      groups.set(key, [...(groups.get(key) ?? []), { plan, end, other }]);
+      const g = groups.get(key) ?? { rect: rects[id], side, items: [] };
+      g.items.push({ plan, end, other });
+      groups.set(key, g);
     };
     add(plan.edge.from, plan.fromSide, "from", plan.edge.to);
     add(plan.edge.to, plan.toSide, "to", plan.edge.from);
   }
   const frac = new Map<string, number>();
-  for (const list of groups.values()) {
-    list.sort((p, q) => p.other - q.other || p.plan.index - q.plan.index);
-    list.forEach((item, i) => frac.set(`${item.plan.index}:${item.end}`, (i + 1) / (list.length + 1)));
+  for (const { rect, side, items } of groups.values()) {
+    items.sort((p, q) => p.other - q.other || p.plan.index - q.plan.index);
+    const lo = side === "left" || side === "right" ? rect.y : rect.x;
+    const hi = lo + (side === "left" || side === "right" ? rect.h : rect.w);
+    const mid = items.filter((i) => i.other >= lo && i.other <= hi);
+    const before = items.filter((i) => i.other < lo);
+    const after = items.filter((i) => i.other > hi);
+    const set = (item: (typeof items)[number], f: number) => frac.set(`${item.plan.index}:${item.end}`, f);
+    if (mid.length === 1) {
+      set(mid[0], 0.5);
+      before.forEach((it, i) => set(it, ((i + 1) / (before.length + 1)) * 0.5));
+      after.forEach((it, i) => set(it, 0.5 + ((i + 1) / (after.length + 1)) * 0.5));
+    } else {
+      items.forEach((it, i) => set(it, (i + 1) / (items.length + 1)));
+    }
   }
 
   // Column layout: give each edge its own lane in the gutter.

@@ -85,8 +85,8 @@ describe("edge routing", () => {
   it("routes sideways between columns and straight between a column's boxes", () => {
     const rects = { a: rect(0, 0), b: rect(400, 100), c: rect(400, 300) };
     const routed = routeEdges(rects, [
-      { from: "a", to: "b", kind: "x", ends: "to" },
-      { from: "b", to: "c", kind: "x", ends: "both" },
+      { from: "a", to: "b", kind: "x", ends: "to", step: 1 },
+      { from: "b", to: "c", kind: "x", ends: "both", step: 1 },
     ]);
     expect(routed[0].d.startsWith("M 200 30")).toBe(true);
     expect(routed[1].d).toBe("M 500 160 V 300");
@@ -96,8 +96,8 @@ describe("edge routing", () => {
   it("runs every edge down the left gutter when the boxes are stacked", () => {
     const rects = { a: rect(48, 0), b: rect(48, 100), c: rect(48, 200) };
     const routed = routeEdges(rects, [
-      { from: "a", to: "b", kind: "x", ends: "to" },
-      { from: "a", to: "c", kind: "x", ends: "to" },
+      { from: "a", to: "b", kind: "x", ends: "to", step: 1 },
+      { from: "a", to: "c", kind: "x", ends: "to", step: 1 },
     ]);
     expect(routed).toHaveLength(2);
     for (const r of routed) expect(r.d).toMatch(/^M 48 /);

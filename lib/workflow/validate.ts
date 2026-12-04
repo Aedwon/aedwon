@@ -95,9 +95,22 @@ export function workflowProblems(input: unknown): string[] {
         if (!Array.isArray(g) || g.length !== 2 || !g.every((x) => Number.isInteger(x) && x >= 1)) {
           out.push(`${w}.grid must be [column, row]`);
         }
+        if (!Number.isInteger(n.step) || (n.step as number) < 1 || (n.step as number) > 6) out.push(`${w}.step must be 1 to 6`);
       });
-      if (!Array.isArray(pic.extras) || !pic.extras.every((x) => setupParts.some((q) => q.id === x))) {
-        out.push("setup.picture.extras must list setup part ids");
+      const edgeKeys = new Set<string>();
+      pic.edges.forEach((e) => isRec(e) && edgeKeys.add(`${String(e.from)}-${String(e.to)}`));
+      if (!isRec(pic.follow)) out.push("setup.picture.follow must be an object");
+      else {
+        for (const [sec, set] of Object.entries(pic.follow)) {
+          if (sec !== "top" && !ids.includes(sec)) out.push(`follow["${sec}"] is not a section`);
+          if (set === "all") continue;
+          if (!isRec(set) || !Array.isArray(set.nodes) || !Array.isArray(set.edges)) {
+            out.push(`follow["${sec}"] must be "all" or {nodes, edges}`);
+            continue;
+          }
+          for (const n of set.nodes) if (!nodeIds.has(n as string)) out.push(`follow["${sec}"] names unknown node "${String(n)}"`);
+          for (const e of set.edges) if (!edgeKeys.has(e as string)) out.push(`follow["${sec}"] names unknown edge "${String(e)}"`);
+        }
       }
       pic.edges.forEach((e, i) => {
         const w = `setup.picture.edges[${i}]`;
@@ -105,6 +118,7 @@ export function workflowProblems(input: unknown): string[] {
         if (!nodeIds.has(e.from as string)) out.push(`${w}.from is not a node`);
         if (!nodeIds.has(e.to as string)) out.push(`${w}.to is not a node`);
         if (e.ends !== "to" && e.ends !== "both") out.push(`${w}.ends must be "to" or "both"`);
+        if (!Number.isInteger(e.step) || (e.step as number) < 1 || (e.step as number) > 6) out.push(`${w}.step must be 1 to 6`);
       });
     }
   }

@@ -4,6 +4,13 @@ The incident history behind the rules and steps in [`docs/process-improvement.md
 
 ## Entries
 
+### Reading layout was clean but had no idea (Nov 21)
+
+- **His words.** "the UI looks cleaner, but how things are displayed are no longer impressive, intuitive, elegant, imaginative"
+- **What was wrong.** After the dropdown fix the page was a plain column of sections with the two pictures beside it as illustrations. Nothing on it was memorable, and the pictures did not help the reader.
+- **Why it got through.** The fix removed what he disliked and added nothing. The brief asked for cleanliness and the principles file has no test for a page having one idea.
+- **The fix.** The lead designed the interaction in the brief: the picture is the page's instrument, draws once, and follows the section being read. Required step 1 already says the lead decides how detail is revealed. No new rule, because an idea is a matter of taste that a check cannot judge.
+
 ### Dropdown parts on the workflow page (Nov 21)
 
 - **His words.** "the way these dropdowns appear is badly designed"

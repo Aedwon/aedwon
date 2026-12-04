@@ -80,7 +80,8 @@
             2,
             1
           ],
-          "to": "the-org-chart"
+          "to": "the-org-chart",
+          "step": 4
         },
         {
           "id": "policy",
@@ -89,16 +90,18 @@
             1,
             1
           ],
-          "to": "company-policy"
+          "to": "company-policy",
+          "step": 3
         },
         {
           "id": "playbook",
           "label": "Project playbook",
           "grid": [
-            1,
-            3
+            3,
+            1
           ],
-          "to": "project-playbook"
+          "to": "project-playbook",
+          "step": 3
         },
         {
           "id": "aedwon",
@@ -107,7 +110,8 @@
             1,
             2
           ],
-          "to": "mindset"
+          "to": "mindset",
+          "step": 1
         },
         {
           "id": "lead",
@@ -116,16 +120,18 @@
             2,
             2
           ],
-          "to": "the-org-chart"
+          "to": "the-org-chart",
+          "step": 2
         },
         {
           "id": "implementation",
           "label": "Implementation",
           "grid": [
-            3,
-            1
+            1,
+            3
           ],
-          "to": "the-org-chart"
+          "to": "the-org-chart",
+          "step": 5
         },
         {
           "id": "bulk",
@@ -134,7 +140,8 @@
             3,
             3
           ],
-          "to": "the-org-chart"
+          "to": "the-org-chart",
+          "step": 5
         },
         {
           "id": "auditor",
@@ -143,9 +150,10 @@
           "outside": true,
           "grid": [
             2,
-            3
+            4
           ],
-          "to": "outside-audit"
+          "to": "outside-audit",
+          "step": 6
         }
       ],
       "edges": [
@@ -153,51 +161,109 @@
           "from": "aedwon",
           "to": "lead",
           "kind": "talks",
-          "ends": "both"
+          "ends": "both",
+          "step": 2
         },
         {
           "from": "policy",
           "to": "lead",
           "kind": "feeds",
-          "ends": "to"
+          "ends": "to",
+          "step": 3
         },
         {
           "from": "playbook",
           "to": "lead",
           "kind": "feeds",
-          "ends": "to"
+          "ends": "to",
+          "step": 3
         },
         {
           "from": "lead",
           "to": "advisor",
           "kind": "asks",
-          "ends": "both"
+          "ends": "both",
+          "step": 4
         },
         {
           "from": "lead",
           "to": "implementation",
           "kind": "delegates",
-          "ends": "both"
+          "ends": "both",
+          "step": 5,
+          "via": "v"
         },
         {
           "from": "lead",
           "to": "bulk",
           "kind": "delegates",
-          "ends": "both"
+          "ends": "both",
+          "step": 5,
+          "via": "v"
         },
         {
           "from": "lead",
           "to": "auditor",
           "kind": "calls",
           "ends": "both",
-          "optional": true
+          "optional": true,
+          "step": 6
         }
       ],
-      "extras": [
-        "the-org-chart",
-        "codex",
-        "tools"
-      ]
+      "follow": {
+        "top": "all",
+        "mindset": "all",
+        "treatment": {
+          "nodes": [
+            "aedwon",
+            "lead"
+          ],
+          "edges": [
+            "aedwon-lead"
+          ]
+        },
+        "company-policy": {
+          "nodes": [
+            "policy"
+          ],
+          "edges": [
+            "policy-lead"
+          ]
+        },
+        "project-playbook": {
+          "nodes": [
+            "playbook"
+          ],
+          "edges": [
+            "playbook-lead"
+          ]
+        },
+        "the-org-chart": {
+          "nodes": [
+            "advisor",
+            "lead",
+            "implementation",
+            "bulk"
+          ],
+          "edges": [
+            "lead-advisor",
+            "lead-implementation",
+            "lead-bulk"
+          ]
+        },
+        "codex": {
+          "nodes": [
+            "implementation",
+            "bulk",
+            "auditor"
+          ],
+          "edges": []
+        },
+        "tools": {
+          "nodes": [],
+          "edges": []
+        }
+      }
     }
   },
   "task": {
