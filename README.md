@@ -6,7 +6,7 @@ I build apps, bots and web tools, mostly for events, communities and exam prep. 
 
 ## Selected work
 
-### [Pantas](https://pantas.app)
+### [Pantas](https://pantas.study)
 
 Pre-launch Android reviewer for Philippine civil service and university entrance preparation. Study state is stored locally and encrypted, and FSRS-6 schedules reviews on the device.
 
