@@ -24,7 +24,9 @@ import { contactReady, sendContact } from '@/lib/contact/send';
 const LAST = VOLUMES.length - 1;
 const HH = 600; // book height
 const S0 = 0.92; // shelf scale
-const GAP = 12;
+const GAP = 2;
+const SHELF_TOP = 780;
+const STACK_W = HH * S0;
 
 // ---------------------------------------------------------------- math (AV:289-322)
 
@@ -58,12 +60,20 @@ const shadeOf = (nx: number, ny: number, nz: number, R: Rot, k: number, dim: num
 
 // ---------------------------------------------------------------- geometry (AV:206-209)
 
-// shelf positions: each spine's on-screen width is D*0.92, centred on the artboard
-const SX = (() => {
-  const widths = VOLUMES.map((v) => v.D * S0);
-  let x = 720 - (widths.reduce((a, w) => a + w, 0) + GAP * (widths.length - 1)) / 2 + 30;
-  return VOLUMES.map((v, i) => { const sx = x + widths[i] / 2; x += widths[i] + GAP; return sx; });
-})();
+// The books lie flat with their spines facing out, in reading order from top to bottom.
+const stackSlot = (volumes: Volume[], i: number) => {
+  const h = volumes[i].D * S0;
+  const below = volumes.slice(i + 1).reduce((height, book) => height + book.D * S0 + GAP, 0);
+  const top = SHELF_TOP - below - h;
+  const x = 720 + (i % 3 - 1) * 14;
+  return { x, y: top + h / 2, top, h };
+};
+
+const stackPose = (slot: ReturnType<typeof stackSlot>, rise: number, hover: number): Pose => ({
+  x: slot.x + 7 * hover, y: slot.y + rise, z: -210 * S0 + 30 * hover,
+  // CSS applies Z before X: local spine length turns horizontal, then the spine faces out.
+  rx: 90, ry: 0, rz: -90, s: S0, cover: 0,
+});
 
 interface Pose { x: number; y: number; z: number; rx: number; ry: number; rz: number; s: number; cover: number }
 const POSE_KEYS = ['x', 'y', 'z', 'rx', 'ry', 'rz', 's', 'cover'] as const;
@@ -73,7 +83,7 @@ const tfOf = (P: Pose) =>
   `translate3d(${(P.x - 210).toFixed(2)}px, ${(P.y - 300).toFixed(2)}px, ${P.z.toFixed(2)}px) rotateX(${P.rx.toFixed(3)}deg) rotateY(${P.ry.toFixed(3)}deg) rotateZ(${P.rz.toFixed(3)}deg) scale(${P.s.toFixed(4)})`;
 
 // the intro's first-frame pose: every book starts 420px below rest, fully dimmed
-const INIT_TF = SX.map((sx) => tfOf({ x: sx, y: 780 - HH * S0 / 2 + 420, z: -210 * S0, rx: 0, ry: 100, rz: 0, s: S0, cover: 0 }));
+const INIT_TF = VOLUMES.map((_, i) => tfOf(stackPose(stackSlot(VOLUMES, i), 420, 0)));
 
 // ---------------------------------------------------------------- page data helpers (AV:356)
 
@@ -364,10 +374,9 @@ const AboutVolumes = forwardRef<AboutVolumesHandle, AboutVolumesProps>(function 
       // §3.1 intro: books rise onto the shelf, one after another, dimmed by their shades
       const intro = st.reduced ? 1 : back((T - 0.15 - i * 0.08) / 0.9);
       const h = st.hov[i];
-      // §3.2 shelf pose: spine out; hovered books slide out and tip toward you
-      let P: Pose = { x: SX[i], y: 780 - HH * S0 / 2 + (1 - intro) * 420, z: -210 * S0 + 70 * h, rx: -7 * h, ry: 100 - 8 * h, rz: 0, s: S0, cover: 0 }; // a pulled-out book squares up to the camera, so its side face does not sweep over the book beside it
-      P.y -= 22 * h;
-      if (i === LAST) { P.rz += 3 * wob; P.y -= 6 * wob; } else if (i === LAST - 1) P.rz -= 1.4 * wob; // §3.8 shelved wobble
+      // §3.2 shelf pose: horizontal spine; the hovered book pulls forward from the stack.
+      let P = stackPose(stackSlot(VOLUMES, i), (1 - intro) * 420, h);
+      if (i === LAST) { P.rz += wob; P.y -= 4 * wob; } else if (i === LAST - 1) P.rz -= 0.5 * wob; // §3.8 shelved wobble
       let dim = 1 - cl(intro * 1.4);
       if (A != null && i === A) {
         // §3.3 open path: shelf → pulled out → open spread, linear p, eased channels
@@ -376,7 +385,7 @@ const AboutVolumes = forwardRef<AboutVolumesHandle, AboutVolumesProps>(function 
         const O: Pose = { x: 930 + st.ms.x * 4, y: 500, z: 20, rx: 13 - st.ms.y * 2, ry: st.ms.x * 2.5, rz: 0, s: 1, cover: -176 };
         const k1 = {} as Pose;
         POSE_KEYS.forEach((key) => { k1[key] = lerp(P[key], C[key], a); });
-        k1.y -= Math.sin(Math.PI * a) * 80; k1.z += Math.sin(Math.PI * a) * 90; k1.rz = Math.sin(Math.PI * a) * -6;
+        k1.y -= Math.sin(Math.PI * a) * 80; k1.z += Math.sin(Math.PI * a) * 90; k1.rz -= Math.sin(Math.PI * a) * 6;
         const k2 = {} as Pose;
         POSE_KEYS.forEach((key) => { k2[key] = lerp(k1[key], O[key], b2); });
         k2.cover = -176 * ease((p - 0.5) / 0.5) + (p > 0.5 ? Math.sin(Math.PI * cl((p - 0.5) / 0.5)) * -4 : 0);
@@ -620,7 +629,6 @@ const AboutVolumes = forwardRef<AboutVolumesHandle, AboutVolumesProps>(function 
   // ---- derived copy (per discrete render, not per frame)
   const myTitle = form.title.trim();
   const titleOf = (v: Volume, i: number) => (i === LAST && myTitle ? myTitle : v.title);
-  const fsOf = (t: string) => (t.length > 12 ? '18px' : t.length > 9 ? '22px' : '27px');
   const cfsOf = (t: string) => (t.length > 16 ? '34px' : '46px');
 
   const vBar = dv.active != null ? V[dv.active] : V[0];
@@ -674,16 +682,11 @@ const AboutVolumes = forwardRef<AboutVolumesHandle, AboutVolumesProps>(function 
     >
       <style>{AV_CSS}</style>
 
-      {/* the room: a shelf, a small stack, a bookend (AV:33-43; §7 shelf tokens) */}
+      {/* The ledge under the book stack */}
       <div ref={roomRef} aria-hidden style={{ position: 'absolute', inset: 0, opacity: 1, translate: '0 0px' }}>
-        <div style={{ position: 'absolute', left: 300, width: 840, top: 780, height: 2, background: 'var(--shelf-top-edge)' }} />
-        <div style={{ position: 'absolute', left: 300, width: 840, top: 782, height: 16, background: 'var(--shelf-front)', boxShadow: 'var(--shelf-front-shadow)' }} />
-        <div style={{ position: 'absolute', left: 310, width: 820, top: 798, height: 26, background: 'var(--shelf-under)' }} />
-        <div style={{ position: 'absolute', left: 340, top: 744, width: 150, height: 36, borderRadius: 3, background: 'var(--shelf-lying1)', borderTop: '1px solid var(--shelf-lying1-top)' }} />
-        <div style={{ position: 'absolute', left: 350, top: 712, width: 134, height: 32, borderRadius: 3, background: 'var(--shelf-lying2)', borderTop: '1px solid var(--shelf-lying2-top)' }} />
-        <div style={{ position: 'absolute', left: 346, top: 686, width: 142, height: 26, borderRadius: 3, background: 'var(--shelf-lying3)', borderTop: '1px solid var(--shelf-lying3-top)', boxShadow: 'var(--shelf-lying3-inset)' }} />
-        <div style={{ position: 'absolute', left: 1004, top: 600, width: 14, height: 180, background: 'var(--shelf-bookend)', borderLeft: '1px solid var(--shelf-bookend-left)' }} />
-        <div style={{ position: 'absolute', left: 1004, top: 766, width: 64, height: 14, background: 'var(--shelf-bookend)' }} />
+        <div style={{ position: 'absolute', left: 300, width: 840, top: SHELF_TOP, height: 2, background: 'var(--shelf-top-edge)' }} />
+        <div style={{ position: 'absolute', left: 300, width: 840, top: SHELF_TOP + 2, height: 16, background: 'var(--shelf-front)', boxShadow: 'var(--shelf-front-shadow)' }} />
+        <div style={{ position: 'absolute', left: 310, width: 820, top: SHELF_TOP + 18, height: 26, background: 'var(--shelf-under)' }} />
         <span className="mono" style={{ position: 'absolute', right: 300, top: 846, fontSize: 12, color: 'var(--text-label)' }}>Manila · {clock}</span>
       </div>
 
@@ -713,16 +716,19 @@ const AboutVolumes = forwardRef<AboutVolumesHandle, AboutVolumesProps>(function 
               <div
                 className="face"
                 ref={(el) => { bookRefs.current[i].spine = el; }}
-                style={{ left: spL, top: 0, width: v.D, height: 600, transform: 'rotateY(-90deg) translateZ(210px)', background: v.tone, color: v.ink, borderRadius: 4, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'space-between', padding: '22px 0 20px', overflow: 'hidden' }}
+                style={{ left: spL, top: 0, width: v.D, height: 600, transform: 'rotateY(-90deg) translateZ(210px)', background: v.tone, color: v.ink, borderRadius: 4, overflow: 'hidden' }}
               >
-                <span style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 2 }}>
-                  <span className="mono" style={{ fontSize: 11, letterSpacing: '0.14em', opacity: 0.7 }}>VOL.</span>
-                  <span style={{ fontSize: 30, fontWeight: 800, letterSpacing: '-0.04em' }}>{v.n}</span>
-                </span>
-                <span style={{ width: '64%', height: 1, background: 'currentColor', opacity: 0.28 }} />
-                <span style={{ writingMode: 'vertical-rl', fontSize: fsOf(t), fontWeight: 800, letterSpacing: '0.03em', whiteSpace: 'nowrap', maxHeight: 360, overflow: 'hidden', textOverflow: 'ellipsis' }}>{t}</span>
-                <span style={{ width: '64%', height: 1, background: 'currentColor', opacity: 0.28 }} />
-                <span className="mono" style={{ writingMode: 'vertical-rl', fontSize: 10.5, letterSpacing: '0.22em', opacity: 0.7 }}>AEDWON</span>
+                {/* Counter-rotate the spine print so the whole label reads left to right on the shelf. */}
+                <div style={{ position: 'absolute', left: (v.D - HH) / 2, top: (HH - v.D) / 2, width: HH, height: v.D, transform: 'rotate(90deg)', display: 'flex', alignItems: 'center', gap: 20, padding: '0 24px', boxSizing: 'border-box' }}>
+                  <span style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', width: 42, flexShrink: 0 }}>
+                    <span className="mono" style={{ fontSize: 11, letterSpacing: '0.14em', opacity: 0.7 }}>VOL.</span>
+                    <span style={{ fontSize: 27, fontWeight: 800, letterSpacing: '-0.04em', lineHeight: 1 }}>{v.n}</span>
+                  </span>
+                  <span aria-hidden style={{ width: 1, height: '48%', background: 'currentColor', opacity: 0.28 }} />
+                  <span style={{ flex: 1, minWidth: 0, fontSize: 27, fontWeight: 800, letterSpacing: '0.01em', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{t}</span>
+                  <span aria-hidden style={{ width: 1, height: '48%', background: 'currentColor', opacity: 0.28 }} />
+                  <span className="mono" style={{ fontSize: 10.5, letterSpacing: '0.22em', opacity: 0.7 }}>AEDWON</span>
+                </div>
                 <span className="shade" ref={(el) => { bookRefs.current[i].shSpine = el; }} />
               </div>
 
@@ -800,8 +806,7 @@ const AboutVolumes = forwardRef<AboutVolumesHandle, AboutVolumesProps>(function 
 
       {/* shelf hit areas: pick a volume (AV:124-126, 411-418) */}
       {VOLUMES.map((v, i) => {
-        const w = v.D * S0;
-        const hgt = HH * S0;
+        const slot = stackSlot(VOLUMES, i);
         return (
           <button
             key={i}
@@ -813,7 +818,7 @@ const AboutVolumes = forwardRef<AboutVolumesHandle, AboutVolumesProps>(function 
             onFocus={() => { if (st.active == null) st.hovT[i] = 1; }}
             onBlur={() => { st.hovT[i] = 0; }}
             aria-label={`Volume ${v.n}: ${titleOf(v, i)}`}
-            style={{ left: `${SX[i] - w / 2 - 4}px`, top: `${780 - hgt - 30}px`, width: `${w + 8}px`, height: `${hgt + 30}px`, pointerEvents: 'auto' }}
+            style={{ left: slot.x - STACK_W / 2, top: slot.top - GAP / 2, width: STACK_W, height: slot.h + GAP, pointerEvents: 'auto' }}
           />
         );
       })}
