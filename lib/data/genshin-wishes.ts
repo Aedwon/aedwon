@@ -9,6 +9,662 @@ import type { GenshinWishRecord } from "@/lib/genshin-wish-stats";
  */
 export const GENSHIN_WISHES: GenshinWishRecord[] = [
   {
+    "id": "paimon-character-20250703T014300-000",
+    "bannerType": "character",
+    "name": "Candace",
+    "itemType": "Character",
+    "rarity": 4,
+    "time": "2025-07-03T01:43:00Z"
+  },
+  {
+    "id": "paimon-character-20250704T143915-001",
+    "bannerType": "character",
+    "name": "Cool Steel",
+    "itemType": "Weapon",
+    "rarity": 3,
+    "time": "2025-07-04T14:39:15Z"
+  },
+  {
+    "id": "paimon-character-20250704T143922-002",
+    "bannerType": "character",
+    "name": "Cool Steel",
+    "itemType": "Weapon",
+    "rarity": 3,
+    "time": "2025-07-04T14:39:22Z"
+  },
+  {
+    "id": "paimon-character-20250704T143930-003",
+    "bannerType": "character",
+    "name": "Raven Bow",
+    "itemType": "Weapon",
+    "rarity": 3,
+    "time": "2025-07-04T14:39:30Z"
+  },
+  {
+    "id": "paimon-character-20250704T143936-004",
+    "bannerType": "character",
+    "name": "Ferrous Shadow",
+    "itemType": "Weapon",
+    "rarity": 3,
+    "time": "2025-07-04T14:39:36Z"
+  },
+  {
+    "id": "paimon-character-20250704T143943-005",
+    "bannerType": "character",
+    "name": "Ferrous Shadow",
+    "itemType": "Weapon",
+    "rarity": 3,
+    "time": "2025-07-04T14:39:43Z"
+  },
+  {
+    "id": "paimon-character-20250706T022545-006",
+    "bannerType": "character",
+    "name": "Emerald Orb",
+    "itemType": "Weapon",
+    "rarity": 3,
+    "time": "2025-07-06T02:25:45Z"
+  },
+  {
+    "id": "paimon-character-20250706T022553-007",
+    "bannerType": "character",
+    "name": "Raven Bow",
+    "itemType": "Weapon",
+    "rarity": 3,
+    "time": "2025-07-06T02:25:53Z"
+  },
+  {
+    "id": "paimon-character-20250706T022559-008",
+    "bannerType": "character",
+    "name": "Black Tassel",
+    "itemType": "Weapon",
+    "rarity": 3,
+    "time": "2025-07-06T02:25:59Z"
+  },
+  {
+    "id": "paimon-character-20250706T022612-009",
+    "bannerType": "character",
+    "name": "Rainslasher",
+    "itemType": "Weapon",
+    "rarity": 4,
+    "time": "2025-07-06T02:26:12Z"
+  },
+  {
+    "id": "paimon-standard-20250706T022711-000",
+    "bannerType": "standard",
+    "name": "Raven Bow",
+    "itemType": "Weapon",
+    "rarity": 3,
+    "time": "2025-07-06T02:27:11Z"
+  },
+  {
+    "id": "paimon-character-20250708T002526-010",
+    "bannerType": "character",
+    "name": "Harbinger of Dawn",
+    "itemType": "Weapon",
+    "rarity": 3,
+    "time": "2025-07-08T00:25:26Z"
+  },
+  {
+    "id": "paimon-character-20250708T002532-011",
+    "bannerType": "character",
+    "name": "Black Tassel",
+    "itemType": "Weapon",
+    "rarity": 3,
+    "time": "2025-07-08T00:25:32Z"
+  },
+  {
+    "id": "paimon-character-20250708T002538-012",
+    "bannerType": "character",
+    "name": "Slingshot",
+    "itemType": "Weapon",
+    "rarity": 3,
+    "time": "2025-07-08T00:25:38Z"
+  },
+  {
+    "id": "paimon-character-20250708T002545-013",
+    "bannerType": "character",
+    "name": "Magic Guide",
+    "itemType": "Weapon",
+    "rarity": 3,
+    "time": "2025-07-08T00:25:45Z"
+  },
+  {
+    "id": "paimon-character-20250708T002552-014",
+    "bannerType": "character",
+    "name": "Emerald Orb",
+    "itemType": "Weapon",
+    "rarity": 3,
+    "time": "2025-07-08T00:25:52Z"
+  },
+  {
+    "id": "paimon-standard-20250708T220728-001",
+    "bannerType": "standard",
+    "name": "Black Tassel",
+    "itemType": "Weapon",
+    "rarity": 3,
+    "time": "2025-07-08T22:07:28Z"
+  },
+  {
+    "id": "paimon-character-20250710T115029-015",
+    "bannerType": "character",
+    "name": "Slingshot",
+    "itemType": "Weapon",
+    "rarity": 3,
+    "time": "2025-07-10T11:50:29Z"
+  },
+  {
+    "id": "paimon-character-20250710T115036-016",
+    "bannerType": "character",
+    "name": "Harbinger of Dawn",
+    "itemType": "Weapon",
+    "rarity": 3,
+    "time": "2025-07-10T11:50:36Z"
+  },
+  {
+    "id": "paimon-character-20250710T115043-017",
+    "bannerType": "character",
+    "name": "Slingshot",
+    "itemType": "Weapon",
+    "rarity": 3,
+    "time": "2025-07-10T11:50:43Z"
+  },
+  {
+    "id": "paimon-character-20250710T115050-018",
+    "bannerType": "character",
+    "name": "Yaoyao",
+    "itemType": "Character",
+    "rarity": 4,
+    "time": "2025-07-10T11:50:50Z"
+  },
+  {
+    "id": "paimon-character-20250712T053856-019",
+    "bannerType": "character",
+    "name": "Slingshot",
+    "itemType": "Weapon",
+    "rarity": 3,
+    "time": "2025-07-12T05:38:56Z"
+  },
+  {
+    "id": "paimon-character-20250712T053902-020",
+    "bannerType": "character",
+    "name": "Debate Club",
+    "itemType": "Weapon",
+    "rarity": 3,
+    "time": "2025-07-12T05:39:02Z"
+  },
+  {
+    "id": "paimon-character-20250715T104916-021",
+    "bannerType": "character",
+    "name": "Sharpshooter's Oath",
+    "itemType": "Weapon",
+    "rarity": 3,
+    "time": "2025-07-15T10:49:16Z"
+  },
+  {
+    "id": "paimon-character-20250715T104923-022",
+    "bannerType": "character",
+    "name": "Ferrous Shadow",
+    "itemType": "Weapon",
+    "rarity": 3,
+    "time": "2025-07-15T10:49:23Z"
+  },
+  {
+    "id": "paimon-character-20250715T104936-023",
+    "bannerType": "character",
+    "name": "Harbinger of Dawn",
+    "itemType": "Weapon",
+    "rarity": 3,
+    "time": "2025-07-15T10:49:36Z"
+  },
+  {
+    "id": "paimon-character-20250715T105344-024",
+    "bannerType": "character",
+    "name": "Black Tassel",
+    "itemType": "Weapon",
+    "rarity": 3,
+    "time": "2025-07-15T10:53:44Z"
+  },
+  {
+    "id": "paimon-character-20250717T010108-025",
+    "bannerType": "character",
+    "name": "Black Tassel",
+    "itemType": "Weapon",
+    "rarity": 3,
+    "time": "2025-07-17T01:01:08Z"
+  },
+  {
+    "id": "paimon-character-20250719T013506-026",
+    "bannerType": "character",
+    "name": "Raven Bow",
+    "itemType": "Weapon",
+    "rarity": 3,
+    "time": "2025-07-19T01:35:06Z"
+  },
+  {
+    "id": "paimon-character-20250719T013514-027",
+    "bannerType": "character",
+    "name": "Favonius Sword",
+    "itemType": "Weapon",
+    "rarity": 4,
+    "time": "2025-07-19T01:35:14Z"
+  },
+  {
+    "id": "paimon-character-20250719T013521-028",
+    "bannerType": "character",
+    "name": "Magic Guide",
+    "itemType": "Weapon",
+    "rarity": 3,
+    "time": "2025-07-19T01:35:21Z"
+  },
+  {
+    "id": "paimon-character-20250719T013528-029",
+    "bannerType": "character",
+    "name": "Thrilling Tales of Dragon Slayers",
+    "itemType": "Weapon",
+    "rarity": 3,
+    "time": "2025-07-19T01:35:28Z"
+  },
+  {
+    "id": "paimon-standard-20250719T020549-002",
+    "bannerType": "standard",
+    "name": "Black Tassel",
+    "itemType": "Weapon",
+    "rarity": 3,
+    "time": "2025-07-19T02:05:49Z"
+  },
+  {
+    "id": "paimon-character-20250719T020905-030",
+    "bannerType": "character",
+    "name": "Thrilling Tales of Dragon Slayers",
+    "itemType": "Weapon",
+    "rarity": 3,
+    "time": "2025-07-19T02:09:05Z"
+  },
+  {
+    "id": "paimon-character-20250719T020910-031",
+    "bannerType": "character",
+    "name": "Bloodtainted Greatsword",
+    "itemType": "Weapon",
+    "rarity": 3,
+    "time": "2025-07-19T02:09:10Z"
+  },
+  {
+    "id": "paimon-character-20250719T020916-032",
+    "bannerType": "character",
+    "name": "Sharpshooter's Oath",
+    "itemType": "Weapon",
+    "rarity": 3,
+    "time": "2025-07-19T02:09:16Z"
+  },
+  {
+    "id": "paimon-character-20250719T020922-033",
+    "bannerType": "character",
+    "name": "Slingshot",
+    "itemType": "Weapon",
+    "rarity": 3,
+    "time": "2025-07-19T02:09:22Z"
+  },
+  {
+    "id": "paimon-character-20250719T020929-034",
+    "bannerType": "character",
+    "name": "Thrilling Tales of Dragon Slayers",
+    "itemType": "Weapon",
+    "rarity": 3,
+    "time": "2025-07-19T02:09:29Z"
+  },
+  {
+    "id": "paimon-character-20250730T114424-035",
+    "bannerType": "character",
+    "name": "Xingqiu",
+    "itemType": "Character",
+    "rarity": 4,
+    "time": "2025-07-30T11:44:24Z"
+  },
+  {
+    "id": "paimon-character-20250730T114424-036",
+    "bannerType": "character",
+    "name": "Slingshot",
+    "itemType": "Weapon",
+    "rarity": 3,
+    "time": "2025-07-30T11:44:24Z"
+  },
+  {
+    "id": "paimon-character-20250730T114424-037",
+    "bannerType": "character",
+    "name": "Ferrous Shadow",
+    "itemType": "Weapon",
+    "rarity": 3,
+    "time": "2025-07-30T11:44:24Z"
+  },
+  {
+    "id": "paimon-character-20250730T114424-038",
+    "bannerType": "character",
+    "name": "Skyrider Sword",
+    "itemType": "Weapon",
+    "rarity": 3,
+    "time": "2025-07-30T11:44:24Z"
+  },
+  {
+    "id": "paimon-character-20250730T114424-039",
+    "bannerType": "character",
+    "name": "Magic Guide",
+    "itemType": "Weapon",
+    "rarity": 3,
+    "time": "2025-07-30T11:44:24Z"
+  },
+  {
+    "id": "paimon-character-20250730T114424-040",
+    "bannerType": "character",
+    "name": "Black Tassel",
+    "itemType": "Weapon",
+    "rarity": 3,
+    "time": "2025-07-30T11:44:24Z"
+  },
+  {
+    "id": "paimon-character-20250730T114424-041",
+    "bannerType": "character",
+    "name": "Razor",
+    "itemType": "Character",
+    "rarity": 4,
+    "time": "2025-07-30T11:44:24Z"
+  },
+  {
+    "id": "paimon-character-20250730T114424-042",
+    "bannerType": "character",
+    "name": "Sharpshooter's Oath",
+    "itemType": "Weapon",
+    "rarity": 3,
+    "time": "2025-07-30T11:44:24Z"
+  },
+  {
+    "id": "paimon-character-20250730T114424-043",
+    "bannerType": "character",
+    "name": "Ferrous Shadow",
+    "itemType": "Weapon",
+    "rarity": 3,
+    "time": "2025-07-30T11:44:24Z"
+  },
+  {
+    "id": "paimon-character-20250730T114424-044",
+    "bannerType": "character",
+    "name": "Tighnari",
+    "itemType": "Character",
+    "rarity": 5,
+    "time": "2025-07-30T11:44:24Z"
+  },
+  {
+    "id": "paimon-character-20250730T114536-045",
+    "bannerType": "character",
+    "name": "Black Tassel",
+    "itemType": "Weapon",
+    "rarity": 3,
+    "time": "2025-07-30T11:45:36Z"
+  },
+  {
+    "id": "paimon-character-20250730T114542-046",
+    "bannerType": "character",
+    "name": "Magic Guide",
+    "itemType": "Weapon",
+    "rarity": 3,
+    "time": "2025-07-30T11:45:42Z"
+  },
+  {
+    "id": "paimon-character-20250730T114548-047",
+    "bannerType": "character",
+    "name": "Debate Club",
+    "itemType": "Weapon",
+    "rarity": 3,
+    "time": "2025-07-30T11:45:48Z"
+  },
+  {
+    "id": "paimon-character-20250730T114554-048",
+    "bannerType": "character",
+    "name": "Black Tassel",
+    "itemType": "Weapon",
+    "rarity": 3,
+    "time": "2025-07-30T11:45:54Z"
+  },
+  {
+    "id": "paimon-character-20250730T114601-049",
+    "bannerType": "character",
+    "name": "Magic Guide",
+    "itemType": "Weapon",
+    "rarity": 3,
+    "time": "2025-07-30T11:46:01Z"
+  },
+  {
+    "id": "paimon-character-20250730T114608-050",
+    "bannerType": "character",
+    "name": "Sethos",
+    "itemType": "Character",
+    "rarity": 4,
+    "time": "2025-07-30T11:46:08Z"
+  },
+  {
+    "id": "paimon-character-20250801T111739-051",
+    "bannerType": "character",
+    "name": "Magic Guide",
+    "itemType": "Weapon",
+    "rarity": 3,
+    "time": "2025-08-01T11:17:39Z"
+  },
+  {
+    "id": "paimon-character-20250801T111746-052",
+    "bannerType": "character",
+    "name": "Bloodtainted Greatsword",
+    "itemType": "Weapon",
+    "rarity": 3,
+    "time": "2025-08-01T11:17:46Z"
+  },
+  {
+    "id": "paimon-character-20250801T111752-053",
+    "bannerType": "character",
+    "name": "Ferrous Shadow",
+    "itemType": "Weapon",
+    "rarity": 3,
+    "time": "2025-08-01T11:17:52Z"
+  },
+  {
+    "id": "paimon-character-20250801T111757-054",
+    "bannerType": "character",
+    "name": "Sharpshooter's Oath",
+    "itemType": "Weapon",
+    "rarity": 3,
+    "time": "2025-08-01T11:17:57Z"
+  },
+  {
+    "id": "paimon-character-20250801T111803-055",
+    "bannerType": "character",
+    "name": "Slingshot",
+    "itemType": "Weapon",
+    "rarity": 3,
+    "time": "2025-08-01T11:18:03Z"
+  },
+  {
+    "id": "paimon-standard-20250801T111812-003",
+    "bannerType": "standard",
+    "name": "Black Tassel",
+    "itemType": "Weapon",
+    "rarity": 3,
+    "time": "2025-08-01T11:18:12Z"
+  },
+  {
+    "id": "paimon-standard-20250801T111818-004",
+    "bannerType": "standard",
+    "name": "Raven Bow",
+    "itemType": "Weapon",
+    "rarity": 3,
+    "time": "2025-08-01T11:18:18Z"
+  },
+  {
+    "id": "paimon-standard-20250801T111823-005",
+    "bannerType": "standard",
+    "name": "Skyrider Sword",
+    "itemType": "Weapon",
+    "rarity": 3,
+    "time": "2025-08-01T11:18:23Z"
+  },
+  {
+    "id": "paimon-standard-20250801T111829-006",
+    "bannerType": "standard",
+    "name": "Debate Club",
+    "itemType": "Weapon",
+    "rarity": 3,
+    "time": "2025-08-01T11:18:29Z"
+  },
+  {
+    "id": "paimon-standard-20250801T111835-007",
+    "bannerType": "standard",
+    "name": "Sacrificial Sword",
+    "itemType": "Weapon",
+    "rarity": 4,
+    "time": "2025-08-01T11:18:35Z"
+  },
+  {
+    "id": "paimon-character-20250807T100700-056",
+    "bannerType": "character",
+    "name": "Ferrous Shadow",
+    "itemType": "Weapon",
+    "rarity": 3,
+    "time": "2025-08-07T10:07:00Z"
+  },
+  {
+    "id": "paimon-character-20250807T100700-057",
+    "bannerType": "character",
+    "name": "Black Tassel",
+    "itemType": "Weapon",
+    "rarity": 3,
+    "time": "2025-08-07T10:07:00Z"
+  },
+  {
+    "id": "paimon-character-20250807T100700-058",
+    "bannerType": "character",
+    "name": "Black Tassel",
+    "itemType": "Weapon",
+    "rarity": 3,
+    "time": "2025-08-07T10:07:00Z"
+  },
+  {
+    "id": "paimon-character-20250807T100700-059",
+    "bannerType": "character",
+    "name": "Fischl",
+    "itemType": "Character",
+    "rarity": 4,
+    "time": "2025-08-07T10:07:00Z"
+  },
+  {
+    "id": "paimon-character-20250807T100700-060",
+    "bannerType": "character",
+    "name": "Sharpshooter's Oath",
+    "itemType": "Weapon",
+    "rarity": 3,
+    "time": "2025-08-07T10:07:00Z"
+  },
+  {
+    "id": "paimon-character-20250807T100700-061",
+    "bannerType": "character",
+    "name": "Emerald Orb",
+    "itemType": "Weapon",
+    "rarity": 3,
+    "time": "2025-08-07T10:07:00Z"
+  },
+  {
+    "id": "paimon-character-20250807T100700-062",
+    "bannerType": "character",
+    "name": "Skyrider Sword",
+    "itemType": "Weapon",
+    "rarity": 3,
+    "time": "2025-08-07T10:07:00Z"
+  },
+  {
+    "id": "paimon-character-20250807T100700-063",
+    "bannerType": "character",
+    "name": "The Widsith",
+    "itemType": "Weapon",
+    "rarity": 4,
+    "time": "2025-08-07T10:07:00Z"
+  },
+  {
+    "id": "paimon-character-20250807T100700-064",
+    "bannerType": "character",
+    "name": "Sharpshooter's Oath",
+    "itemType": "Weapon",
+    "rarity": 3,
+    "time": "2025-08-07T10:07:00Z"
+  },
+  {
+    "id": "paimon-character-20250807T100700-065",
+    "bannerType": "character",
+    "name": "Raven Bow",
+    "itemType": "Weapon",
+    "rarity": 3,
+    "time": "2025-08-07T10:07:00Z"
+  },
+  {
+    "id": "paimon-character-20250807T100716-066",
+    "bannerType": "character",
+    "name": "Debate Club",
+    "itemType": "Weapon",
+    "rarity": 3,
+    "time": "2025-08-07T10:07:16Z"
+  },
+  {
+    "id": "paimon-character-20250807T100721-067",
+    "bannerType": "character",
+    "name": "Emerald Orb",
+    "itemType": "Weapon",
+    "rarity": 3,
+    "time": "2025-08-07T10:07:21Z"
+  },
+  {
+    "id": "paimon-character-20250807T100728-068",
+    "bannerType": "character",
+    "name": "Xingqiu",
+    "itemType": "Character",
+    "rarity": 4,
+    "time": "2025-08-07T10:07:28Z"
+  },
+  {
+    "id": "paimon-character-20250807T100740-069",
+    "bannerType": "character",
+    "name": "Sharpshooter's Oath",
+    "itemType": "Weapon",
+    "rarity": 3,
+    "time": "2025-08-07T10:07:40Z"
+  },
+  {
+    "id": "paimon-character-20250808T002208-070",
+    "bannerType": "character",
+    "name": "Slingshot",
+    "itemType": "Weapon",
+    "rarity": 3,
+    "time": "2025-08-08T00:22:08Z"
+  },
+  {
+    "id": "paimon-standard-20250809T095931-008",
+    "bannerType": "standard",
+    "name": "Cool Steel",
+    "itemType": "Weapon",
+    "rarity": 3,
+    "time": "2025-08-09T09:59:31Z"
+  },
+  {
+    "id": "paimon-character-20250825T124857-071",
+    "bannerType": "character",
+    "name": "Harbinger of Dawn",
+    "itemType": "Weapon",
+    "rarity": 3,
+    "time": "2025-08-25T12:48:57Z"
+  },
+  {
+    "id": "paimon-character-20250825T124857-072",
+    "bannerType": "character",
+    "name": "Harbinger of Dawn",
+    "itemType": "Weapon",
+    "rarity": 3,
+    "time": "2025-08-25T12:48:57Z"
+  },
+  {
     "id": "1759089960000075947",
     "bannerType": "character",
     "name": "Harbinger of Dawn",
